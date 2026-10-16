@@ -1,32 +1,44 @@
 # React Component Extractor
 
-A lightweight JavaScript tool designed to help developers break down large React components into smaller, reusable components.
+A lightweight JavaScript tool that analyzes React JSX files and automatically extracts large JSX elements into separate component files using Babel's AST utilities.
 
 ## Overview
 
-As React applications grow, component files can become difficult to read, maintain, and extend. **React Component Extractor** aims to simplify this process by helping developers extract components from large React files into separate, reusable components.
+As React components grow, their JSX structures can become difficult to read and maintain. React Component Extractor helps identify large JSX elements and extract them into separate React component files.
 
-The goal is to improve code readability, maintainability, and component reusability.
+The tool parses JSX code into an Abstract Syntax Tree (AST), traverses the tree to find large JSX elements, generates new component files, and updates the original source file to use the extracted components.
 
 ## Features
 
-- **Component Extraction:** Helps separate large React components into smaller components.
-- **Improved Readability:** Makes complex component files easier to understand and maintain.
-- **Reusability:** Encourages a more modular React component structure.
-- **JavaScript-Based:** Built with JavaScript and designed for React projects.
+- **AST-Based Analysis:** Parses and traverses JSX using Babel.
+- **Automatic Component Extraction:** Identifies JSX elements that meet a configurable minimum line count.
+- **Component File Generation:** Creates separate `.jsx` files for extracted elements.
+- **Automatic Imports:** Adds import statements for generated components.
+- **Source Code Updates:** Replaces extracted JSX elements in the original file.
+- **Configurable Threshold:** Uses a default minimum of 50 source lines.
+
+## Tech Stack
+
+- JavaScript
+- Node.js
+- React JSX
+- `@babel/parser`
+- `@babel/traverse`
+- `@babel/generator`
 
 ## Project Structure
 
 ```text
 react-component-extractor/
 ├── example/
-├── node_modules/
-├── ExtractedComponent1.jsx
+│   └── App.jsx
 ├── index.js
 ├── package.json
 ├── package-lock.json
 └── README.md
 ```
+
+Extracted component files are generated in the project root directory when the script runs.
 
 ## Getting Started
 
@@ -49,60 +61,65 @@ Navigate to the project directory:
 cd react-component-extractor
 ```
 
-Install the dependencies:
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### Usage
+## Usage
 
-The project entry point is `index.js`.
+The script currently processes `example/App.jsx` by default.
 
-Check `package.json` for the available scripts and configuration, then run the appropriate command to execute the extractor.
+1. Add the JSX code you want to analyze to `example/App.jsx`.
+2. Run the extractor:
 
-## Example
-
-The intended workflow is to identify a large React component and extract part of its functionality into a separate component.
-
-**Before:**
-
-```jsx
-function Dashboard() {
-  return (
-    <div>
-      <h1>Dashboard</h1>
-      {/* Additional UI and component logic */}
-    </div>
-  );
-}
+```bash
+node index.js
 ```
 
-**After:**
+3. Check the project root for generated component files.
+4. Review the updated `example/App.jsx`.
 
-```jsx
-function DashboardHeader() {
-  return <h1>Dashboard</h1>;
-}
+**Note:** The script modifies the original `example/App.jsx` file directly. Back up your code or commit your changes before running it.
 
-function Dashboard() {
-  return (
-    <div>
-      <DashboardHeader />
-      {/* Additional UI and component logic */}
-    </div>
-  );
-}
+## Configuration
+
+The extraction threshold is defined in `index.js`:
+
+```javascript
+const MIN_LINES = 50;
 ```
 
-This example illustrates the goal of component extraction; it is not a guarantee of the tool's exact output.
+Change this value to control the minimum number of source lines an eligible JSX element must span.
 
-## Tech Stack
+## How It Works
 
-- JavaScript
-- React
-- Node.js
-- npm
+1. Reads the source JSX file.
+2. Parses the code into a Babel AST.
+3. Traverses the AST to identify eligible JSX elements.
+4. Generates a new React component for each selected element.
+5. Writes the generated component to a separate `.jsx` file.
+6. Replaces the original JSX element with the generated component.
+7. Adds an import statement to the original file.
+8. Writes the modified source code back to disk.
+
+## Current Limitations
+
+- The input file path is hardcoded to `example/App.jsx`.
+- Extraction is based on source line count rather than component complexity.
+- Variables, props, and state referenced by extracted JSX are not automatically passed to the new component.
+- The script modifies the source file in place.
+- Automated tests and command-line configuration are not currently implemented.
+- Generated code may require manual adjustments before it can run correctly.
+
+## Future Improvements
+
+- Support custom input and output paths.
+- Automatically detect dependencies and pass required props.
+- Improve component naming and nested JSX handling.
+- Add command-line configuration.
+- Add automated tests and error handling.
 
 ## Contributing
 
@@ -111,8 +128,14 @@ Contributions, suggestions, and bug reports are welcome.
 1. Fork the repository.
 2. Create a feature branch.
 3. Make your changes.
-4. Submit a pull request.
+4. Open a pull request.
 
 ## License
 
-No license has been specified yet. Please check the repository for licensing
+This project currently specifies the ISC license in `package.json`.
+
+## Author
+
+**Raha Mohebi**
+
+[GitHub](https://github.com/raha-mohebbi)
